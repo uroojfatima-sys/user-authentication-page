@@ -1,11 +1,11 @@
-# 🔐 User Authentication System (PHP + MySQL)
+#  User Authentication System  
 
 A modern, secure, and beginner-friendly **User Authentication System** built using **PHP, MySQL, HTML, CSS, and JavaScript**.  
 It includes Login, Signup, Forgot Password UI, form validation, and secure backend authentication with prepared statements.
 
 ---
 
-## 🚀 Features
+##  Features
 
 - User Registration (Sign Up)
 - User Login System
@@ -22,7 +22,7 @@ It includes Login, Signup, Forgot Password UI, form validation, and secure backe
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 - PHP (Backend)
 - MySQL (Database)
@@ -32,39 +32,39 @@ It includes Login, Signup, Forgot Password UI, form validation, and secure backe
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
-
-📦 user-authentication-page
+```txt
+ user-authentication-page
 │
-├── 📄 index.html
+├──  index.html
 │ └── Main UI (Login + Signup with tabs)
 │
-├── 🎨 style.css
+├──  style.css
 │ └── All styling (layout, animations, responsive design)
 │
-├── ⚙️ script.js
+├──  script.js
 │ └── Frontend logic:
 │ • Form validation
 │ • Tab switching (Login / Signup)
 │ • Password show/hide toggle
 │ • Toast notifications
 │
-├── 🧠 config.php
+├──  config.php
 │ └── Database connection file (MySQL setup)
 │
-├── 🧾 signup.php
+├──  signup.php
 │ └── Handles user registration:
 │ • Validates input
 │ • Checks duplicate email
 │ • Hashes password
 │ • Inserts user into database
 │
-├── 🔐 login.php
+├──  login.php
 │ └── Handles login:
 │ • Verifies email & password
 │ 
 │
 │
-└── 🗄️ database.sql (optional)
+└──  database.sql (optional)
 └── SQL file for database & table creation
