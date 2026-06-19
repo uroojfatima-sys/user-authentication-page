@@ -1,0 +1,648 @@
+/* ============================================
+   Urooj's User Authentication - style.css
+   ============================================ */
+ 
+/* ---------- Google Font ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500;600&display=swap');
+ 
+/* ---------- Reset & Root ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+:root {
+  --navy:       #1a2744;
+  --navy-mid:   #243055;
+  --navy-light: #2e3d6e;
+  --accent:     #1e3a8a;
+  --white:       #ffffff;
+  --off-white:  #f4f6fb;
+  --gray-100:   #e8ecf4;
+  --gray-400:   #9aa3bc;
+  --gray-600:   #6b7494;
+  --success:    #22c55e;
+  --error:      #ef4444;
+  --card-bg:    rgba(255,255,255,0.97);
+  --shadow-lg:  0 20px 60px rgba(26,39,68,0.14);
+  --radius:     16px;
+  --transition: 0.25s cubic-bezier(.4,0,.2,1);
+}
+ 
+html, body {
+  min-height: 100%;
+  font-family: 'Inter', sans-serif;
+  background: var(--off-white);
+  color: var(--navy);
+}
+ 
+/* ============================================
+   DOODLE BACKGROUND
+   ============================================ */
+body {
+  position: relative;
+  overflow-x: hidden;
+}
+ 
+.bg-doodle {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+ 
+.bg-doodle svg {
+  width: 100%;
+  height: 100%;
+}
+ 
+/* ============================================
+   LAYOUT WRAPPER
+   ============================================ */
+.page-wrapper {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px 60px;
+}
+ 
+/* ============================================
+   HERO ILLUSTRATION AREA
+   ============================================ */
+.hero {
+  text-align: center;
+  margin-bottom: 28px;
+}
+ 
+.hero-figure {
+  width: 160px;
+  margin: 0 auto 20px;
+  filter: drop-shadow(0 8px 24px rgba(26,39,68,0.18));
+  animation: floatUp 3.5s ease-in-out infinite alternate;
+}
+ 
+@keyframes floatUp {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-8px); }
+}
+ 
+.hero h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+ 
+.hero p {
+  font-size: 0.95rem;
+  color: var(--gray-600);
+  max-width: 440px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+ 
+/* ============================================
+   CARD
+   ============================================ */
+.auth-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 560px;
+  padding: 36px 40px 40px;
+  border: 1px solid var(--gray-100);
+}
+ 
+/* ============================================
+   TABS
+   ============================================ */
+.tabs {
+  display: flex;
+  border-bottom: 2px solid var(--gray-100);
+  margin-bottom: 28px;
+  gap: 0;
+}
+ 
+.tab-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gray-400);
+  padding: 12px 0 14px;
+  position: relative;
+  transition: color var(--transition);
+  letter-spacing: 0.01em;
+}
+ 
+.tab-btn::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0; right: 0;
+  height: 2.5px;
+  background: var(--navy);
+  border-radius: 2px 2px 0 0;
+  transform: scaleX(0);
+  transition: transform var(--transition);
+}
+ 
+.tab-btn.active {
+  color: var(--navy);
+}
+ 
+.tab-btn.active::after {
+  transform: scaleX(1);
+}
+ 
+.tab-btn:hover:not(.active) {
+  color: var(--navy-mid);
+}
+ 
+/* ============================================
+   FORM PANELS
+   ============================================ */
+.form-panel {
+  display: none;
+  animation: fadeSlide 0.3s ease forwards;
+}
+ 
+.form-panel.active {
+  display: block;
+}
+ 
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+ 
+/* ============================================
+   FORM FIELDS
+   ============================================ */
+.field {
+  margin-bottom: 20px;
+}
+ 
+.field label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+ 
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+ 
+.input-wrap .icon {
+  position: absolute;
+  left: 14px;
+  width: 18px;
+  height: 18px;
+  color: var(--gray-400);
+  pointer-events: none;
+  flex-shrink: 0;
+}
+ 
+.input-wrap input {
+  width: 100%;
+  padding: 13px 16px 13px 44px;
+  border: 1.5px solid var(--gray-100);
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.92rem;
+  color: var(--navy);
+  background: var(--white);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+ 
+.input-wrap input::placeholder { color: var(--gray-400); }
+ 
+.input-wrap input:focus {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(26,39,68,0.09);
+}
+ 
+.input-wrap input.error-input {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(239,68,68,0.1);
+}
+ 
+/* Password toggle */
+.toggle-pw {
+  position: absolute;
+  right: 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--gray-400);
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  transition: color var(--transition);
+}
+.toggle-pw:hover { color: var(--navy); }
+.toggle-pw svg { width: 18px; height: 18px; }
+ 
+/* ============================================
+   PASSWORD STRENGTH
+   ============================================ */
+.pw-strength {
+  margin-top: 8px;
+  display: none;
+}
+.pw-strength.visible { display: block; }
+ 
+.pw-bars {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+ 
+.pw-bar {
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--gray-100);
+  transition: background 0.3s;
+}
+ 
+.pw-bar.weak   { background: var(--error); }
+.pw-bar.fair   { background: #f59e0b; }
+.pw-bar.strong { background: var(--success); }
+ 
+.pw-label {
+  font-size: 0.75rem;
+  color: var(--gray-600);
+  font-weight: 500;
+}
+ 
+/* ============================================
+   REMEMBER ME / FORGOT
+   ============================================ */
+.row-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+ 
+.remember-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+ 
+.remember-wrap input[type="checkbox"] {
+  display: none;
+}
+ 
+.custom-check {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--gray-400);
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background var(--transition), border-color var(--transition);
+}
+ 
+.remember-wrap input:checked + .custom-check {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+ 
+.custom-check svg {
+  width: 11px;
+  height: 11px;
+  color: white;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+ 
+.remember-wrap input:checked + .custom-check svg {
+  opacity: 1;
+}
+ 
+.remember-wrap span {
+  font-size: 0.875rem;
+  color: var(--gray-600);
+}
+ 
+.forgot-link {
+  font-size: 0.875rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color var(--transition);
+}
+.forgot-link:hover { color: var(--navy); text-decoration: underline; }
+ 
+/* ============================================
+   SUBMIT BUTTON
+   ============================================ */
+.btn-primary {
+  width: 100%;
+  padding: 14px 24px;
+  background: var(--navy);
+  color: var(--white);
+  border: none;
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  letter-spacing: 0.02em;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+ 
+.btn-primary:hover {
+  background: var(--navy-mid);
+  box-shadow: 0 6px 20px rgba(26,39,68,0.25);
+  transform: translateY(-1px);
+}
+ 
+.btn-primary:active { transform: translateY(0); }
+ 
+.btn-primary .arrow-icon {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--transition);
+}
+.btn-primary:hover .arrow-icon { transform: translateX(4px); }
+ 
+/* Loading spinner inside button */
+.btn-primary .spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255,255,255,0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: none;
+}
+.btn-primary.loading .btn-text,
+.btn-primary.loading .arrow-icon { display: none; }
+.btn-primary.loading .spinner { display: block; }
+ 
+@keyframes spin { to { transform: rotate(360deg); } }
+ 
+/* ============================================
+   DIVIDER
+   ============================================ */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0;
+  color: var(--gray-400);
+  font-size: 0.82rem;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--gray-100);
+}
+ 
+/* ============================================
+   SOCIAL BUTTONS
+   ============================================ */
+.social-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+ 
+.btn-social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border: 1.5px solid var(--gray-100);
+  border-radius: 10px;
+  background: var(--white);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--navy);
+  cursor: pointer;
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+ 
+.btn-social:hover {
+  border-color: var(--navy);
+  box-shadow: 0 4px 14px rgba(26,39,68,0.1);
+  background: var(--off-white);
+}
+ 
+.btn-social svg,
+.btn-social img {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+ 
+/* ============================================
+   TERMS
+   ============================================ */
+.terms {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--gray-600);
+  line-height: 1.7;
+}
+.terms a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+.terms a:hover { text-decoration: underline; }
+ 
+/* ============================================
+   ALERT MESSAGES
+   ============================================ */
+.alert {
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 0.87rem;
+  font-weight: 500;
+  margin-bottom: 18px;
+  display: none;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+  animation: fadeSlide 0.3s ease;
+}
+.alert.show { display: flex; }
+.alert svg { width: 17px; height: 17px; flex-shrink: 0; margin-top: 1px; }
+.alert.alert-error   { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+.alert.alert-success { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+ 
+/* ============================================
+   FIELD ERROR MESSAGES
+   ============================================ */
+.field-error {
+  font-size: 0.78rem;
+  color: var(--error);
+  margin-top: 5px;
+  display: none;
+  font-weight: 500;
+}
+.field-error.show { display: block; }
+ 
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 600px) {
+  .auth-card {
+    padding: 28px 22px 32px;
+    border-radius: 18px;
+  }
+ 
+  .hero h1 { font-size: 1.45rem; }
+  .hero-figure { width: 130px; }
+ 
+  .social-row { grid-template-columns: 1fr; }
+ 
+  .row-options { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+ 
+@media (max-width: 380px) {
+  .auth-card { padding: 22px 16px 28px; }
+}
+ 
+/* ============================================
+   MODAL (Forgot Password)
+   ============================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26,39,68,0.45);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition);
+}
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+ 
+.modal {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 36px 32px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: var(--shadow-lg);
+  transform: scale(0.95);
+  transition: transform var(--transition);
+}
+.modal-overlay.open .modal { transform: scale(1); }
+ 
+.modal h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.modal p {
+  font-size: 0.88rem;
+  color: var(--gray-600);
+  margin-bottom: 22px;
+  line-height: 1.6;
+}
+.modal-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--gray-400);
+  font-size: 1.4rem;
+  line-height: 1;
+  padding: 4px;
+  transition: color var(--transition);
+}
+.modal-close:hover { color: var(--navy); }
+.modal { position: relative; }
+ 
+/* ============================================
+   TOAST
+   ============================================ */
+.toast-container {
+  position: fixed;
+  bottom: 28px;
+  right: 24px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.toast {
+  background: var(--navy);
+  color: white;
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  box-shadow: 0 8px 30px rgba(26,39,68,0.25);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: toastIn 0.35s ease;
+  max-width: 320px;
+}
+.toast.toast-success { background: #15803d; }
+.toast svg { width: 17px; height: 17px; flex-shrink: 0; }
+@keyframes toastIn {
+  from { opacity:0; transform: translateX(30px); }
+  to   { opacity:1; transform: translateX(0); }
+}
+ 
+/* ============================================
+   FOCUS VISIBLE ACCESSIBILITY
+   ============================================ */
+:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+ 
